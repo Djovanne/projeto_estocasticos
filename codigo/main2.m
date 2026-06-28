@@ -60,7 +60,7 @@ peso_final_branco = filtro_branco.weights; %pesos finais
 
 %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% Loop de Realizações (Ruído correlacionado) %%%%%%%%%%%%%%%%%%%%%
-disp('Iniciando Cenário 2: Ruído Correlacionado');
+disp('Parte do Ruído Correlacionado');
 load('correl.mat'); % Sobrescreve X e Y
 
 [num_realizacoes, K] = size(X); % ordem das variaveis estraidas
@@ -97,7 +97,6 @@ for r = 1 : num_realizacoes
         fprintf('Processando realização correlacionado %d de %d...\n', r, num_realizacoes);
     end
 end
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%% Cálculos (MSE e EMSE) %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 MSE_correl = mean(hist_err_sq_correl, 1);
 
@@ -159,3 +158,23 @@ xlabel('Índice do Coeficiente');
 ylabel('Amplitude do Ganho');
 legend('Ruído Branco','Ruído Correlacionado');
 grid on;
+
+fprintf('tamanho tempo branco: %d\n', length(MSE_branco));
+fprintf('tamanho tempo correlacionado: %d\n', length(MSE_correl));
+
+%%%%%%%%%%%%%%%% tabela final %%%%%%%%%%%%%%%
+
+% Nome dos coeficientes: w0, w1, w2, ...
+nomes = strcat("w", string(0:length(peso_final_branco)-1))';
+
+% Cria a tabela
+T = table(nomes, ...
+          peso_final_branco, ...
+          peso_final_correl, ...
+          'VariableNames', ...
+          {'Coeficiente', 'Ruido_Branco', 'Ruido_Correlacionado'});
+
+disp(T)
+
+% Salva no Excel
+writetable(T, 'Pesos_Finais.xlsx');

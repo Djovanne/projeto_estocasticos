@@ -121,3 +121,5 @@ legend('w^o (Planta Real)', 'w (Estimado pelo NLMS)', 'Location', 'best');
 grid on;
 
 %fprintf('EMSE: %d \n', EMSE);
+
+writematrix(peso_final_correl,'pesos.csv');
